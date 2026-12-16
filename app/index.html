@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Charbonnance</title>
+<style>
+body{margin:0;padding:48px 24px;background:#161412;color:#F3EBDD;font:18px/1.4 system-ui,sans-serif;text-align:center}
+a{display:block;max-width:320px;margin:16px auto;padding:14px;border-radius:12px;background:#FF8A3D;color:#161412;font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<h1>Charbonnance</h1>
+<p>Note tes séries. Progresse.</p>
+<a id="ios" href="https://apps.apple.com/app/charbonnance/id6842864470">Installer sur iPhone</a>
+<a id="android" href="https://play.google.com/store/apps/details?id=com.charbonnance.charbonnance" hidden>Installer sur Android</a>
+<p id="soon">Bientôt sur Android.</p>
+<script>
+// Flip to true once the Play listing is public, then copy this page again.
+const PLAY_LIVE = false;
+function store(ua, touchPoints) {
+  if (/android/i.test(ua)) return 'android';
+  // iPadOS Safari says "Macintosh"; only the touch screen gives it away.
+  if (/iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && touchPoints > 1)) return 'ios';
+  return null;
+}
+if (PLAY_LIVE) { android.hidden = false; soon.hidden = true; }
+const s = store(navigator.userAgent, navigator.maxTouchPoints);
+if (s === 'ios') location.replace(ios.href);
+if (s === 'android' && PLAY_LIVE) location.replace(android.href);
+</script>
+</body>
+</html>
