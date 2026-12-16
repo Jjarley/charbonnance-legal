@@ -6,29 +6,33 @@
 <meta name="robots" content="noindex">
 <title>Charbonnance</title>
 <style>
-body{margin:0;padding:48px 24px;background:#161412;color:#F3EBDD;font:18px/1.4 system-ui,sans-serif;text-align:center}
-a{display:block;max-width:320px;margin:16px auto;padding:14px;border-radius:12px;background:#FF8A3D;color:#161412;font-weight:600;text-decoration:none}
+body{margin:0;min-height:100vh;box-sizing:border-box;padding:48px 24px;background:linear-gradient(135deg,#FFB15C,#E8441A);color:#161412;font:18px/1.4 system-ui,sans-serif;text-align:center}
+h1{font:700 40px/1.1 "Barlow Condensed","Avenir Next Condensed","Roboto Condensed",sans-serif;margin:0 0 16px}
+a{display:block;width:max-content;margin:0 auto}
+/* The Google PNG has its own margin: 71px tall draws the same 48px badge as Apple's. */
+#ios img{display:block;height:48px}#android img{display:block;height:71px}
+.brand{font:700 28px "Barlow Condensed","Avenir Next Condensed","Roboto Condensed",sans-serif;letter-spacing:2px;margin-top:32px}
+small{display:block;font-size:12px;margin-top:24px}
 </style>
 </head>
 <body>
-<h1>Charbonnance</h1>
-<p>Note tes séries. Progresse.</p>
-<a id="ios" href="https://apps.apple.com/app/charbonnance/id6842864470">Installer sur iPhone</a>
-<a id="android" href="https://play.google.com/store/apps/details?id=com.charbonnance.charbonnance" hidden>Installer sur Android</a>
-<p id="soon">Bientôt sur Android.</p>
+<h1>Muscu. Street.<br>CrossFit. Hyrox.</h1>
+<p>Planifie tes séances, suis tes progrès.</p>
+<p>Installe l’appli (iOS, Android)</p>
+<a id="ios" href="https://apps.apple.com/app/charbonnance/id6842864470"><img src="app-store-fr.svg" alt="Télécharger dans l’App Store"></a>
+<a id="android" href="https://play.google.com/store/apps/details?id=com.charbonnance.charbonnance"><img src="google-play-fr.png" alt="Disponible sur Google Play"></a>
+<div class="brand">CHARBONNANCE</div>
+<small>Google Play et le logo Google Play sont des marques de Google LLC.</small>
 <script>
-// Flip to true once the Play listing is public, then copy this page again.
-const PLAY_LIVE = false;
 function store(ua, touchPoints) {
   if (/android/i.test(ua)) return 'android';
   // iPadOS Safari says "Macintosh"; only the touch screen gives it away.
   if (/iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && touchPoints > 1)) return 'ios';
   return null;
 }
-if (PLAY_LIVE) { android.hidden = false; soon.hidden = true; }
 const s = store(navigator.userAgent, navigator.maxTouchPoints);
 if (s === 'ios') location.replace(ios.href);
-if (s === 'android' && PLAY_LIVE) location.replace(android.href);
+if (s === 'android') location.replace(android.href);
 </script>
 </body>
 </html>
